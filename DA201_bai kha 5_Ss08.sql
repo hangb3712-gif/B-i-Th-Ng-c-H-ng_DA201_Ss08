@@ -1,0 +1,121 @@
+create database session08_db2;
+use session08_db2;
+create table products(
+  product_id int primary key,
+  product_name VARCHAR(100),
+  category VARCHAR(200),
+  price DECIMAL
+);
+
+create table orders(
+  order_id int primary key,
+  customer_id int,
+  order_date date,
+  total_amount DECIMAL
+);
+
+SELECT 
+    category,
+    COUNT(*) AS number_of_products
+FROM Products
+GROUP BY category;
+
+SELECT 
+    customer_id,
+    SUM(total_amount) AS total_spent
+FROM Orders
+GROUP BY customer_id;
+
+SELECT 
+    category,
+    COUNT(*) AS product_count,
+    AVG(price) AS avg_price,
+    MAX(price) AS max_price,
+    MIN(price) AS min_price
+FROM Products
+GROUP BY category;
+
+SELECT 
+    customer_id,
+    SUM(total_amount) AS total_spent
+FROM Orders
+GROUP BY customer_id
+HAVING total_spent > 1000;
+
+SELECT 
+    category,
+    COUNT(*) AS product_count
+FROM Products
+GROUP BY category
+HAVING product_count > 5;
+
+SELECT 
+    customer_id,
+    SUM(total_amount) AS total_spent
+FROM Orders
+GROUP BY customer_id
+ORDER BY total_spent DESC
+LIMIT 3;
+
+create table sales(
+    transaction_id INT,
+
+    transaction_date DATE,
+
+    customer_id INT,
+
+    total_amount DECIMAL(10, 2)
+);
+
+INSERT INTO Sales (transaction_id, transaction_date, customer_id, total_amount)
+ VALUES
+
+(101, '2023-10-02', 21, 75000.00),
+
+(102, '2023-10-02', 35, 120000.00),
+
+(103, '2023-10-03', 42, 350000.00),
+
+(104, '2023-10-05', 21, 55000.00),
+
+(105, '2023-10-07', 50, 210000.00),
+
+(106, '2023-10-10', 35, 85000.00),
+
+(107, '2023-10-11', 61, 450000.00),
+
+(108, '2023-10-15', 21, 150000.00),
+
+(109, '2023-10-18', 73, 95000.00),
+
+(110, '2023-10-20', 42, 25000.00),
+
+(111, '2023-10-22', 50, 320000.00),
+
+(112, '2023-10-25', 21, 110000.00),
+
+(113, '2023-10-27', 88, 180000.00),
+
+(114, '2023-10-29', 35, 65000.00),
+
+(115, '2023-10-30', 91, 295000.00);
+
+SELECT SUM(total_amount) AS total_revenue
+FROM Sales;
+
+SELECT COUNT(*) AS total_transactions
+FROM Sales;
+
+SELECT AVG(total_amount) AS average_transaction_value
+FROM Sales;
+
+SELECT 
+    MAX(total_amount) AS highest_transaction,
+    MIN(total_amount) AS lowest_transaction
+FROM Sales;
+
+SELECT 
+    MIN(transaction_date) AS first_transaction_date,
+    MAX(transaction_date) AS last_transaction_date
+FROM Sales;
+
